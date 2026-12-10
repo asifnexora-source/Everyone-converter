@@ -1,0 +1,6 @@
+{
+  "name": "Everything Converter",
+  "description": "All Your Digital Tools in One Place. Privacy-first browser utility platform for PDF, image, document, QR, barcode, text, file, and calculator tools.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

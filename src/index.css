@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-sans: 'DM Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .saas-ambient-bg {
+    background-color: #f8f9fc;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% 0%, rgba(124, 58, 237, 0.06), transparent 65%),
+      radial-gradient(ellipse 65% 45% at 85% 95%, rgba(79, 70, 229, 0.05), transparent 65%);
+  }
+
+  .dark .saas-ambient-bg {
+    background-color: #090912;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 18% 0%, rgba(124, 58, 237, 0.14), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 85% 95%, rgba(79, 70, 229, 0.12), transparent 65%);
+  }
+}
+
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
