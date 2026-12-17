@@ -88,9 +88,13 @@ export const Navbar: React.FC = () => {
             to="/"
             className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 font-display"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white text-xs font-bold shadow-[0_2px_12px_rgba(124,58,237,0.35)] shrink-0">
-              EC
-            </span>
+            <img
+              src="/icon.svg"
+              alt=""
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg shadow-[0_2px_12px_rgba(107,33,216,0.38)] shrink-0"
+            />
             <span>{t('brandName')}</span>
           </Link>
 

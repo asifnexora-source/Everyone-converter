@@ -15,9 +15,11 @@ import {
   Trash2,
   Wrench,
 } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 import { CATEGORIES, CORE_TOOLS } from '../data/toolRegistry';
 import { useApp } from '../context/AppContext';
 import { apiFetch } from '../lib/apiClient';
+import { SEO_BRAND } from '../lib/seo';
 import { AnnouncementItem, SiteSettings } from '../types/platform';
 
 interface AdminOverviewData {
@@ -144,7 +146,18 @@ export const AdminDashboardPage: React.FC = () => {
   }, [user, loadOverview]);
 
   if (authLoading) {
-    return <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-slate-500">Verifying session...</div>;
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-16 text-sm text-slate-500">
+        <SeoHead
+          title={`Admin Console — ${SEO_BRAND}`}
+          description={`Administrative workspace for ${SEO_BRAND}.`}
+          canonicalPath="/admin"
+          robots="noindex, nofollow"
+          structuredData={null}
+        />
+        Verifying session...
+      </div>
+    );
   }
 
   if (!user) {
@@ -154,6 +167,13 @@ export const AdminDashboardPage: React.FC = () => {
   if (user.role !== 'admin') {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center space-y-3">
+        <SeoHead
+          title={`Admin Console — ${SEO_BRAND}`}
+          description={`Administrative workspace for ${SEO_BRAND}.`}
+          canonicalPath="/admin"
+          robots="noindex, nofollow"
+          structuredData={null}
+        />
         <Shield className="mx-auto h-10 w-10 text-red-600" />
         <h1 className="text-xl font-bold">Access Denied</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -290,6 +310,13 @@ export const AdminDashboardPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
+      <SeoHead
+        title={`Admin Console — ${SEO_BRAND}`}
+        description={`Administrative workspace for ${SEO_BRAND}.`}
+        canonicalPath="/admin"
+        robots="noindex, nofollow"
+        structuredData={null}
+      />
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Admin Sidebar */}
         <aside className="lg:w-64 shrink-0 space-y-2">

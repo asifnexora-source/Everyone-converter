@@ -70,7 +70,7 @@ async function startServer() {
   }
 
   httpServer.listen(port, '0.0.0.0', () => {
-    console.log(`Everything Converter server listening on http://0.0.0.0:${port}`);
+    console.log(`Everyone Converter server listening on http://0.0.0.0:${port}`);
   });
 }
 

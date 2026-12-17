@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MessageSquare, Trash2 } from 'lucide-react';
 import { PWAInstallButton } from '../components/PWAInstallButton';
+import { SeoHead } from '../components/SeoHead';
 import { useApp } from '../context/AppContext';
 import { CATEGORIES } from '../data/toolRegistry';
 import { apiFetch } from '../lib/apiClient';
+import { SEO_BRAND, buildWebPageStructuredData } from '../lib/seo';
 import { Language, ThemePreference } from '../types/platform';
 
 export const SettingsPage: React.FC = () => {
@@ -47,6 +49,13 @@ export const SettingsPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
+      <SeoHead
+        title={`Settings & Feedback — ${SEO_BRAND}`}
+        description={`Manage language, theme, and local browser preferences on ${SEO_BRAND}.`}
+        canonicalPath="/settings"
+        robots="noindex, nofollow"
+        structuredData={null}
+      />
       <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{t('settingsTitle')}</h1>
 
       <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6 space-y-6">
@@ -186,11 +195,29 @@ export const SettingsPage: React.FC = () => {
 
 export const AboutPage: React.FC = () => {
   const { tools } = useApp();
+  const aboutDesc = `Learn how ${SEO_BRAND} delivers ${tools.length} free browser-based PDF, image, document, QR, text, and file tools without mandatory sign-ups.`;
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">About Everything Converter</h1>
+      <SeoHead
+        title={`About ${SEO_BRAND} — Privacy-First Digital Utility Suite`}
+        description={aboutDesc}
+        canonicalPath="/about"
+        robots="index, follow"
+        structuredData={buildWebPageStructuredData({
+          type: 'AboutPage',
+          name: `About ${SEO_BRAND}`,
+          description: aboutDesc,
+          path: '/about',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ],
+          includeOrganization: true,
+        })}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">About Everyone Converter</h1>
       <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-        Everything Converter is a modular digital utility platform built around a simple principle: everyday file, PDF, image, document, QR, text, and calculation tasks should work cleanly in one place without paywalls or mandatory sign-ups.
+        Everyone Converter is a modular digital utility platform built around a simple principle: everyday file, PDF, image, document, QR, text, and calculation tasks should work cleanly in one place without paywalls or mandatory sign-ups.
       </p>
       <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6 space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
         <p><strong>{tools.length} Working Core Tools:</strong> Every published tool performs real processing in your browser using Web Workers, HTML5 Canvas, pdf-lib, pdf.js, JSZip, QRCode, JsBarcode, and ZXing.</p>
@@ -223,30 +250,66 @@ export const AboutPage: React.FC = () => {
   );
 };
 
-export const PrivacyPage: React.FC = () => (
-  <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-    <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Privacy Policy</h1>
-    <p>Everything Converter is designed with a privacy-first browser architecture:</p>
-    <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6">
-      <ul className="list-disc pl-6 space-y-2.5">
-        <li><strong>Local File Processing:</strong> Core image, PDF, Document Studio, QR, barcode, text, calculator, and file utilities process your files directly inside your browser. Your uploaded documents are not transmitted to or stored on our servers.</li>
-        <li><strong>Local Preferences & History:</strong> Language, theme, favourite tools, and local tool history entries are stored in your own browser via IndexedDB and localStorage. You can clear all local data at any time from Settings.</li>
-        <li><strong>Optional Account Sync:</strong> If you choose to sign in via Google (when enabled on the server), only your account identifier, email, display name, and saved preferences are retained to sync settings across sessions.</li>
-        <li><strong>Anonymous Usage Counts:</strong> The platform may record aggregate tool run counts (without file names, file contents, or personal identifiers) to help maintain service reliability.</li>
-      </ul>
+export const PrivacyPage: React.FC = () => {
+  const privacyDesc = `Read the ${SEO_BRAND} privacy policy covering local browser file processing, IndexedDB preferences, and optional sign-in handling.`;
+  return (
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+      <SeoHead
+        title={`Privacy Policy — ${SEO_BRAND}`}
+        description={privacyDesc}
+        canonicalPath="/privacy"
+        robots="index, follow"
+        structuredData={buildWebPageStructuredData({
+          name: `Privacy Policy — ${SEO_BRAND}`,
+          description: privacyDesc,
+          path: '/privacy',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Privacy Policy', path: '/privacy' },
+          ],
+        })}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Privacy Policy</h1>
+      <p>Everyone Converter is designed with a privacy-first browser architecture:</p>
+      <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6">
+        <ul className="list-disc pl-6 space-y-2.5">
+          <li><strong>Local File Processing:</strong> Core image, PDF, Document Studio, QR, barcode, text, calculator, and file utilities process your files directly inside your browser. Your uploaded documents are not transmitted to or stored on our servers.</li>
+          <li><strong>Local Preferences & History:</strong> Language, theme, favourite tools, and local tool history entries are stored in your own browser via IndexedDB and localStorage. You can clear all local data at any time from Settings.</li>
+          <li><strong>Optional Account Sync:</strong> If you choose to sign in via Google (when enabled on the server), only your account identifier, email, display name, and saved preferences are retained to sync settings across sessions.</li>
+          <li><strong>Anonymous Usage Counts:</strong> The platform may record aggregate tool run counts (without file names, file contents, or personal identifiers) to help maintain service reliability.</li>
+        </ul>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
-export const TermsPage: React.FC = () => (
-  <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-    <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Terms of Service</h1>
-    <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6">
-      <ul className="list-disc pl-6 space-y-2.5">
-        <li><strong>Authorized Use Only:</strong> You must own or hold proper authorization for any files, PDFs, signatures, or documents you process or protect with a password.</li>
-        <li><strong>Browser Resource Limits:</strong> Client-side processing depends on your device memory and browser capabilities. Maximum file limits are enforced to maintain stability.</li>
-        <li><strong>No Warranty:</strong> Utilities are provided on an &ldquo;as is&rdquo; basis. Always verify critical financial, legal, or print-ready documents before final distribution.</li>
-      </ul>
+export const TermsPage: React.FC = () => {
+  const termsDesc = `Review the ${SEO_BRAND} terms of service, authorized file processing guidelines, and browser utility usage terms.`;
+  return (
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 py-12 space-y-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+      <SeoHead
+        title={`Terms of Service — ${SEO_BRAND}`}
+        description={termsDesc}
+        canonicalPath="/terms"
+        robots="index, follow"
+        structuredData={buildWebPageStructuredData({
+          name: `Terms of Service — ${SEO_BRAND}`,
+          description: termsDesc,
+          path: '/terms',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Terms of Service', path: '/terms' },
+          ],
+        })}
+      />
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Terms of Service</h1>
+      <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-6">
+        <ul className="list-disc pl-6 space-y-2.5">
+          <li><strong>Authorized Use Only:</strong> You must own or hold proper authorization for any files, PDFs, signatures, or documents you process or protect with a password.</li>
+          <li><strong>Browser Resource Limits:</strong> Client-side processing depends on your device memory and browser capabilities. Maximum file limits are enforced to maintain stability.</li>
+          <li><strong>No Warranty:</strong> Utilities are provided on an &ldquo;as is&rdquo; basis. Always verify critical financial, legal, or print-ready documents before final distribution.</li>
+        </ul>
+      </div>
     </div>
-  </div>
-);
+  );
+};

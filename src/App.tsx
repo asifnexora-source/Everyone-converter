@@ -6,7 +6,9 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ScrollManager } from './components/ScrollManager';
+import { SeoHead } from './components/SeoHead';
 import { AppProvider } from './context/AppContext';
+import { SEO_BRAND } from './lib/seo';
 import { HomePage } from './pages/HomePage';
 
 const AllToolsPage = lazy(() =>
@@ -86,6 +88,13 @@ const AppShell: React.FC = () => {
                 path="*"
                 element={
                   <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
+                    <SeoHead
+                      title={`Page Not Found — ${SEO_BRAND}`}
+                      description={`The requested page could not be found on ${SEO_BRAND}.`}
+                      canonicalPath={null}
+                      robots="noindex, nofollow"
+                      structuredData={null}
+                    />
                     <h1 className="text-2xl font-bold">Page Not Found</h1>
                     <Link
                       to="/"

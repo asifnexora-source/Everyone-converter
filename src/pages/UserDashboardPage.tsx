@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { LogOut, Trash2 } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { useApp } from '../context/AppContext';
 import { apiFetch } from '../lib/apiClient';
+import { SEO_BRAND } from '../lib/seo';
 import { Language, ThemePreference } from '../types/platform';
 
 interface UserSubmission {
@@ -51,7 +53,18 @@ export const UserDashboardPage: React.FC = () => {
   }, [user]);
 
   if (authLoading) {
-    return <div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">Loading account...</div>;
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-16 text-sm text-slate-500">
+        <SeoHead
+          title={`Dashboard — ${SEO_BRAND}`}
+          description={`User account dashboard on ${SEO_BRAND}.`}
+          canonicalPath="/dashboard"
+          robots="noindex, nofollow"
+          structuredData={null}
+        />
+        Loading account...
+      </div>
+    );
   }
 
   if (!user) {
@@ -84,6 +97,13 @@ export const UserDashboardPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-10">
+      <SeoHead
+        title={`Dashboard — ${SEO_BRAND}`}
+        description={`User account dashboard on ${SEO_BRAND}.`}
+        canonicalPath="/dashboard"
+        robots="noindex, nofollow"
+        structuredData={null}
+      />
       {/* User Profile Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
         <div className="flex items-center gap-4">

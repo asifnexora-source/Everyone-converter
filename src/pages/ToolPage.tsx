@@ -2,9 +2,11 @@ import React, { Suspense, lazy } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { SeoHead } from '../components/SeoHead';
 import { ToolWorkspaceLayout } from '../components/ToolWorkspaceLayout';
 import { useApp } from '../context/AppContext';
 import { useSmartBack } from '../hooks/useSmartBack';
+import { SEO_BRAND, buildToolStructuredData } from '../lib/seo';
 
 const ImageToolsWorkspace = lazy(() =>
   import('../tools/ImageToolsWorkspace').then((m) => ({ default: m.ImageToolsWorkspace })),
@@ -30,13 +32,21 @@ const FileConverterWorkspace = lazy(() =>
 
 export const ToolPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { tools, t } = useApp();
+  const { tools, categories, t } = useApp();
   const handleBack = useSmartBack('/');
   const tool = tools.find((item) => item.slug === slug);
+  const primaryCategory = tool ? categories.find((c) => c.slug === tool.category) : undefined;
 
   if (!tool) {
     return (
       <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
+        <SeoHead
+          title={`Tool Not Found — ${SEO_BRAND}`}
+          description={`The requested tool could not be found on ${SEO_BRAND}.`}
+          canonicalPath={null}
+          robots="noindex, nofollow"
+          structuredData={null}
+        />
         <div>
           <button
             type="button"
@@ -64,6 +74,13 @@ export const ToolPage: React.FC = () => {
 
   return (
     <ToolWorkspaceLayout tool={tool}>
+      <SeoHead
+        title={`${tool.name} — Free Online Tool | ${SEO_BRAND}`}
+        description={`${tool.description} Free online utility by ${SEO_BRAND}.`}
+        canonicalPath={`/tool/${tool.slug}`}
+        robots="index, follow"
+        structuredData={buildToolStructuredData(tool, primaryCategory)}
+      />
       <ErrorBoundary>
         <Suspense
           fallback={

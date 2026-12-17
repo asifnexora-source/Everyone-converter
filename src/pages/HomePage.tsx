@@ -13,10 +13,12 @@ import {
   X,
 } from 'lucide-react';
 import { ExploreCategoriesSection } from '../components/ExploreCategoriesSection';
+import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { UniversalSearchBar, searchTools } from '../components/UniversalSearchBar';
 import { useApp } from '../context/AppContext';
 import { getToolCategories } from '../data/toolRegistry';
+import { SEO_BRAND, buildHomeStructuredData } from '../lib/seo';
 import { CategorySlug } from '../types/platform';
 import { CategoryIcon } from '../utils/toolIcons';
 
@@ -121,6 +123,13 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="space-y-12 pb-16">
+      <SeoHead
+        title={`${SEO_BRAND} — All Your Digital Tools in One Place`}
+        description={`Convert, edit, create, and calculate online with ${tools.length} free privacy-first PDF, image, document, QR, barcode, text, and file tools on ${SEO_BRAND}.`}
+        canonicalPath="/"
+        robots="index, follow"
+        structuredData={buildHomeStructuredData()}
+      />
       {/* 2 & 3. Hero Section + Large Universal Search */}
       <section className="border-b border-slate-200/80 dark:border-white/[0.06] bg-white/75 dark:bg-[#0D0C18]/75 backdrop-blur-sm">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 py-10 sm:py-14">

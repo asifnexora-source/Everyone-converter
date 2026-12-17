@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { searchTools } from '../components/UniversalSearchBar';
 import { useApp } from '../context/AppContext';
 import { getToolCategories } from '../data/toolRegistry';
+import { SEO_BRAND, buildCollectionStructuredData } from '../lib/seo';
 import { CategorySlug } from '../types/platform';
 import { CategoryIcon, getCategoryAccentStyle } from '../utils/toolIcons';
 
@@ -54,6 +56,21 @@ export const AllToolsPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <SeoHead
+        title={`All ${tools.length} Free Online Digital Tools — ${SEO_BRAND}`}
+        description={`Browse and search ${tools.length} browser-based PDF, image, document, QR, barcode, text, file converter, and calculator tools on ${SEO_BRAND}.`}
+        canonicalPath="/tools"
+        robots="index, follow"
+        structuredData={buildCollectionStructuredData({
+          name: `All Tools — ${SEO_BRAND}`,
+          description: `Complete directory of ${tools.length} browser-based digital utility tools.`,
+          path: '/tools',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'All Tools', path: '/tools' },
+          ],
+        })}
+      />
       <div className="space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {t('allToolsTitle')}{' '}
@@ -140,6 +157,21 @@ export const CategoriesPage: React.FC = () => {
   const { t, language, categories, tools } = useApp();
   return (
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <SeoHead
+        title={`${categories.length} Digital Tool Categories — ${SEO_BRAND}`}
+        description={`Explore ${categories.length} organized tool categories on ${SEO_BRAND}, including PDF, image, document studio, file conversion, QR, text, and calculators.`}
+        canonicalPath="/categories"
+        robots="index, follow"
+        structuredData={buildCollectionStructuredData({
+          name: `Categories — ${SEO_BRAND}`,
+          description: `Explore ${categories.length} online utility categories on ${SEO_BRAND}.`,
+          path: '/categories',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Categories', path: '/categories' },
+          ],
+        })}
+      />
       <div className="space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
           {t('categoriesTitle')}
@@ -208,6 +240,13 @@ export const CategoryDetailPage: React.FC = () => {
   if (!category) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center space-y-4">
+        <SeoHead
+          title={`Category Not Found — ${SEO_BRAND}`}
+          description={`The requested tool category could not be found on ${SEO_BRAND}.`}
+          canonicalPath={null}
+          robots="noindex, nofollow"
+          structuredData={null}
+        />
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Category not found</h1>
         <Link to="/categories" className="text-sm font-medium text-violet-600 dark:text-violet-300 hover:underline">
           {t('navCategories')}
@@ -220,6 +259,22 @@ export const CategoryDetailPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <SeoHead
+        title={`${category.name} (${allCatTools.length} Online Tools) — ${SEO_BRAND}`}
+        description={`${category.description} Explore ${allCatTools.length} browser tools in ${category.name} on ${SEO_BRAND}.`}
+        canonicalPath={`/category/${category.slug}`}
+        robots="index, follow"
+        structuredData={buildCollectionStructuredData({
+          name: `${category.name} — ${SEO_BRAND}`,
+          description: category.description,
+          path: `/category/${category.slug}`,
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Categories', path: '/categories' },
+            { name: category.name, path: `/category/${category.slug}` },
+          ],
+        })}
+      />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <Link to="/" className="hover:text-slate-900 dark:hover:text-white">
           {t('navHome')}
@@ -319,6 +374,21 @@ export const PopularPage: React.FC = () => {
   const list = tools.filter((item) => item.popular);
   return (
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <SeoHead
+        title={`Popular Online Tools — ${SEO_BRAND}`}
+        description={`Use the most popular free PDF, image, document, QR, barcode, text, and file conversion tools on ${SEO_BRAND}.`}
+        canonicalPath="/popular"
+        robots="index, follow"
+        structuredData={buildCollectionStructuredData({
+          name: `Popular Tools — ${SEO_BRAND}`,
+          description: `Frequently used browser utilities on ${SEO_BRAND}.`,
+          path: '/popular',
+          breadcrumbs: [
+            { name: 'Home', path: '/' },
+            { name: 'Popular Tools', path: '/popular' },
+          ],
+        })}
+      />
       <div className="space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{t('popularPageTitle')}</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">{t('popularPageSubtitle')}</p>
@@ -337,6 +407,13 @@ export const FavouritesPage: React.FC = () => {
   const list = tools.filter((item) => favourites.includes(item.slug));
   return (
     <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <SeoHead
+        title={`Favourite Tools — ${SEO_BRAND}`}
+        description={`Your locally saved favourite tools on ${SEO_BRAND}.`}
+        canonicalPath="/favourites"
+        robots="noindex, nofollow"
+        structuredData={null}
+      />
       <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{t('favouritesPageTitle')}</h1>
       {list.length === 0 ? (
         <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#131221]/90 p-8 space-y-4">

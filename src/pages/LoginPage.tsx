@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 import { useApp } from '../context/AppContext';
 import { apiFetch, setMemoryAuthToken } from '../lib/apiClient';
+import { SEO_BRAND } from '../lib/seo';
 import { AuthUser } from '../types/platform';
 
 export const LoginPage: React.FC = () => {
@@ -71,6 +73,13 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
+      <SeoHead
+        title={`Sign In — ${SEO_BRAND}`}
+        description={`Optional account sign-in for ${SEO_BRAND}.`}
+        canonicalPath="/login"
+        robots="noindex, nofollow"
+        structuredData={null}
+      />
       <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6">
         <div className="space-y-2 text-center">
           <img
